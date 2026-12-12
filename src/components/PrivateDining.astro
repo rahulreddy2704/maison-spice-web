@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { privateDining, sections, ui } from '../data/site';
+import { photos, alt } from '../lib/photos';
+import { whatsappLink } from '../lib/booking';
+
+const s = sections.private;
+const file = privateDining.image;
+const [titleA, titleB] = privateDining.title;
+const enquiry = whatsappLink(privateDining.enquiryText);
+---
+<section id="private" aria-labelledby="private-title" class="scroll-mt-24 px-6 py-8 md:px-10 md:py-12">
+  <div class="mx-auto max-w-6xl overflow-hidden rounded-[var(--radius-panel)] border border-cream/10 bg-char-soft md:grid md:grid-cols-2">
+    <div class="relative aspect-[4/3] md:aspect-auto">
+      <Image src={photos[file]} alt={alt(file)} loading="lazy" sizes="(min-width:768px) 50vw, 100vw" class="absolute inset-0 size-full object-cover" />
+    </div>
+
+    <div class="p-8 md:p-14">
+      <Eyebrow n={s.n} label={s.label} />
+      <h2 id="private-title" class="mt-6 text-4xl leading-[1.08] md:text-5xl">{titleA}<br /><em class="italic text-saffron">{titleB}</em></h2>
+      <p class="mt-5 text-lg text-cream-dim">{privateDining.body}</p>
+
+      <ul class="mt-8 space-y-4">
+        {privateDining.points.map((p) => (
+          <li class="flex items-start gap-3 text-lg">
+            <svg viewBox="0 0 20 20" class="mt-1.5 size-4 shrink-0 text-saffron" aria-hidden="true" focusable="false"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>{p}</span>
+          </li>
+        ))}
+      </ul>
+
+      <a href={enquiry} target="_blank" rel="noopener noreferrer" class="mt-10 inline-flex rounded-full bg-saffron px-7 py-4 font-semibold text-char transition-colors hover:bg-cream">
+        {ui.enquire}<span class="sr-only"> on WhatsApp (opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</section>
