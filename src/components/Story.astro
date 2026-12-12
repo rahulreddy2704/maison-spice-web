@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { statement, stats } from '../data/site';
+import { photos, alt } from '../lib/photos';
+const file = 'gallery-spices.jpg';
+---
+<section id="story" aria-labelledby="story-title" class="scroll-mt-24 px-6 py-28 md:px-10 md:py-40">
+  <div class="mx-auto grid max-w-6xl gap-14 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-7 lg:pt-6">
+      <Eyebrow n="001" label="Our story" />
+      <h2 id="story-title" data-reveal-words class="mt-8 text-4xl leading-[1.12] md:text-6xl">{statement}</h2>
+    </div>
+
+    <div class="lg:col-span-5">
+      <div data-reveal class="overflow-hidden rounded-[var(--radius-panel)]">
+        <Image src={photos[file]} alt={alt(file)} loading="lazy" sizes="(min-width:1024px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover" />
+      </div>
+    </div>
+
+    <dl class="grid grid-cols-3 gap-6 border-t border-cream/10 pt-10 lg:col-span-12">
+      {stats.map((s) => (
+        <div data-reveal>
+          <dt class="text-sm text-cream-dim md:text-base">{s.label}</dt>
+          <dd class="mt-2 font-display text-5xl text-saffron md:text-7xl"><span data-count={s.value}>{s.value}</span>{s.suffix}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="text-sm text-cream-dim lg:col-span-12">Figures are illustrative.</p>
+  </div>
+</section>
