@@ -25,6 +25,9 @@ if (!reduce) {
   });
 
   // Parallax: element drifts ±6% against its own frame (wrapper must be overflow-hidden, element scaled ~1.15).
+  // Lazy images change the layout after the triggers measured it; measure again once the page has loaded.
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+
   gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
     gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement!, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
