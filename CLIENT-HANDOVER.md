@@ -2,6 +2,40 @@
 
 Maison Spice is a concept landing page built by Smanv Info Tech. Every restaurant detail is illustrative until the owner replaces the placeholders below.
 
+## Owner must provide: real photos
+
+**The current dish and room photos are stock placeholders.** They are not the restaurant's food or rooms. Replace them before launch.
+
+**Priority, in order:**
+- **(a) Private dining room** (required): a real photo of the private room.
+- **(b) Signature dessert** (required): the restaurant's own dessert. This also replaces the Wikimedia photo, which is CC BY-SA and needs the footer credit.
+- **(c) Every dish shown** (ideally): the restaurant's own food and rooms.
+
+**How to replace a photo (same file name, no code change):**
+1. Save the new photo as JPEG, with the **same file name** as the table below, into `src/assets/images/`. Overwrite the old one.
+2. Update `alt` and `licence` for that entry in `src/data/images.json` (for example `"licence": "Owned by Maison Spice"`).
+3. Run `npm run build` and `npm test`.
+4. **Do not run `npm run images -- --force`**: it re-downloads the stock Unsplash photos and overwrites your files. A plain `npm run images` skips files that already exist.
+
+**Sizes and slots** (minimum width at 2× the display size; the page crops with `object-cover`, so keep the subject centred):
+
+| File | Where it appears | Aspect ratio | Minimum width | Notes |
+|---|---|---|---|---|
+| private-dining.jpg | Private dining panel, left half on desktop | 4:3 landscape | 1600 px | Room with a table or the set-up, no faces in focus |
+| dish-dessert.jpg | Menu tab "Something sweet" (sticky panel) | 4:5 portrait | 1200 px | Signature dessert, close-up, on a plate |
+| dish-small-plates.jpg | Menu tab "Small plates" | 4:5 portrait | 1200 px | Hero plate of the small-plates menu |
+| dish-tandoor.jpg | Menu tab "Tandoor" | 4:5 portrait | 1200 px | Skewers or tandoor item |
+| dish-mains.jpg | Menu tab "Mains" | 4:5 portrait | 1200 px | A main curry or dish |
+| dish-drinks.jpg | Menu tab "Coolers (non-alcoholic)" | 4:5 portrait | 1200 px | Non-alcoholic drink only |
+| tasting-plate.jpg | Tasting menu section | 4:5 portrait | 1200 px | Biryani or the tasting plate |
+| interior-main.jpg | Room section, large image | 4:5 portrait | 1400 px | Dining room |
+| interior-table.jpg | Room section, small image | 3:4 portrait | 900 px | A table set for dinner |
+| hero-dining-room.jpg | Full-width hero behind the headline | Landscape, 16:9 or wider | 2400 px | Left side is darkened by the overlay, so keep the subject on the right |
+| reserve-table.jpg | Reservation section background | Landscape, 16:9 | 2000 px | Kept dark by an overlay |
+| gallery-chef.jpg, wide-plates.jpg, gallery-spices.jpg | Gallery tiles and story image | 3:2 landscape (gallery), 4:5 portrait (story: gallery-spices.jpg) | 1200 px | Any mix of kitchen and food |
+
+Use JPEG or WebP, under 1 MB each if possible. The site converts them to WebP automatically.
+
 ## 1. Placeholders to replace (`src/data/site.ts`)
 
 The Vercel build runs `scripts/predeploy-check.mjs` first and **fails until these are real**.
@@ -63,7 +97,7 @@ Dessert photo: no suitable Unsplash photo was found after several searches. Repl
 
 | Category | Before | After | Target |
 |---|---|---|---|
-| Performance | 71 | 86 | ≥ 90 (not met) |
+| Performance | 71 | 87 (median of 3; runs 87, 87, 91) | ≥ 90 (not met) |
 | Accessibility | 97 | 100 | 100 |
 | Best Practices | 100 | 100 | ≥ 95 |
 | SEO | 100 | 100 | 100 |
