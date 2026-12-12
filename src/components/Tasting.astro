@@ -12,7 +12,7 @@ const [titleA, titleB] = tasting.title;
 <section id="tasting" aria-labelledby="tasting-title" class="scroll-mt-24 px-6 py-28 md:px-10 md:py-40">
   <div class="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
     <div class="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)]">
-      <Image src={photos[tasting.image]} alt={alt(tasting.image)} data-parallax loading="lazy" sizes="(min-width:1024px) 45vw, 100vw"
+      <Image src={photos[tasting.image]} alt={alt(tasting.image)} data-parallax loading="lazy" widths={[480, 800, 1200]} sizes="(min-width:1024px) 45vw, 100vw"
         class="absolute inset-0 size-full scale-[1.15] object-cover" />
     </div>
 

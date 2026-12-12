@@ -18,11 +18,11 @@ const [titleA, titleB] = experience.title;
 
     <div class="relative grid grid-cols-12 gap-4 lg:col-span-7">
       <div class="relative col-span-8 col-start-1 row-start-1 aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)]">
-        <Image src={photos[large]} alt={alt(large)} data-parallax loading="lazy" sizes="(min-width:1024px) 40vw, 65vw"
+        <Image src={photos[large]} alt={alt(large)} data-parallax loading="lazy" widths={[480, 800, 1200]} sizes="(min-width:1024px) 40vw, 65vw"
           class="absolute inset-0 size-full scale-[1.15] object-cover" />
       </div>
       <div class="relative col-span-5 col-start-8 row-start-1 mt-40 aspect-[3/4] overflow-hidden rounded-[var(--radius-card)] border border-cream/10 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)]">
-        <Image src={photos[small]} alt={alt(small)} data-parallax loading="lazy" sizes="(min-width:1024px) 22vw, 40vw"
+        <Image src={photos[small]} alt={alt(small)} data-parallax loading="lazy" widths={[480, 800, 1200]} sizes="(min-width:1024px) 22vw, 40vw"
           class="absolute inset-0 size-full scale-[1.15] object-cover" />
       </div>
     </div>

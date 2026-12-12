@@ -10,7 +10,7 @@ const [titleA, titleB] = s.title;
 const services = Object.keys(reservation.times) as ('Lunch' | 'Dinner')[];
 ---
 <section id="reserve" aria-labelledby="reserve-title" class="relative isolate scroll-mt-24 overflow-hidden px-6 py-28 md:px-10 md:py-40">
-  <Image src={photos[file]} alt={alt(file)} loading="lazy" sizes="100vw" class="absolute inset-0 -z-20 size-full object-cover" />
+  <Image src={photos[file]} alt={alt(file)} loading="lazy" widths={[480, 800, 1200]} sizes="100vw" class="absolute inset-0 -z-20 size-full object-cover" />
   <div aria-hidden="true" class="absolute inset-0 -z-10 bg-char/85"></div>
 
   <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-16">

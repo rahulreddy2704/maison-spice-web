@@ -14,7 +14,7 @@ const file = 'gallery-spices.jpg';
 
     <div class="lg:col-span-5">
       <div data-reveal class="overflow-hidden rounded-[var(--radius-panel)]">
-        <Image src={photos[file]} alt={alt(file)} loading="lazy" sizes="(min-width:1024px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover" />
+        <Image src={photos[file]} alt={alt(file)} loading="lazy" widths={[480, 800, 1200]} sizes="(min-width:1024px) 40vw, 100vw" class="aspect-[4/5] w-full object-cover" />
       </div>
     </div>
 

@@ -35,7 +35,7 @@ const chilli = 'M12 3c-1.2 0-2 .8-2.4 1.6C8.7 3.9 6.4 4 5.3 5.6c-1 1.4-.6 3.4.3 
     <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div class="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-panel)] bg-char lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
         {menu.map((sec, i) => (
-          <Image src={photos[sec.image]} alt={alt(sec.image)} data-menu-image={sec.key} loading="lazy" sizes="(min-width:1024px) 40vw, 100vw"
+          <Image src={photos[sec.image]} alt={alt(sec.image)} data-menu-image={sec.key} loading="lazy" widths={[480, 800, 1200]} sizes="(min-width:1024px) 40vw, 100vw"
             class={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${i === 0 ? '' : 'opacity-0'}`} />
         ))}
       </div>

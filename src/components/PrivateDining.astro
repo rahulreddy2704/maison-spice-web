@@ -13,7 +13,7 @@ const enquiry = whatsappLink(privateDining.enquiryText);
 <section id="private" aria-labelledby="private-title" class="scroll-mt-24 px-6 py-8 md:px-10 md:py-12">
   <div class="mx-auto max-w-6xl overflow-hidden rounded-[var(--radius-panel)] border border-cream/10 bg-char-soft md:grid md:grid-cols-2">
     <div class="relative aspect-[4/3] md:aspect-auto">
-      <Image src={photos[file]} alt={alt(file)} loading="lazy" sizes="(min-width:768px) 50vw, 100vw" class="absolute inset-0 size-full object-cover" />
+      <Image src={photos[file]} alt={alt(file)} loading="lazy" widths={[480, 800, 1200]} sizes="(min-width:768px) 50vw, 100vw" class="absolute inset-0 size-full object-cover" />
     </div>
 
     <div class="p-8 md:p-14">
