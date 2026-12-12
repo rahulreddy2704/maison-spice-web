@@ -36,9 +36,12 @@ export function validateBooking(b: Booking, today: string): BookingErrors {
 }
 
 // "2026-12-14" -> "Mon, 14 Dec 2026" (date-only, no timezone shift)
+// Fixed arrays, not Intl, so the label is identical in every browser and locale.
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export function dateLabel(iso: string): string {
-  return new Intl.DateTimeFormat('en-IN', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(`${iso}T00:00:00Z`));
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${DAY[weekdayOf(iso)]} ${d} ${MONTH[m - 1]} ${y}`;
 }
 
 export function bookingMessage(b: Booking): string {
