@@ -18,7 +18,8 @@ for (const img of images) {
   if (!force) {
     try { await access(dest); console.log(`skip  ${img.file}`); continue; } catch {}
   }
-  const url = `https://images.unsplash.com/photo-${img.id}?auto=format&fit=crop&fm=jpg&q=82&w=${img.w}`;
+  // Unsplash by default; entries with a "url" (e.g. Wikimedia Commons, CC BY-SA) use that instead.
+  const url = img.url ?? `https://images.unsplash.com/photo-${img.id}?auto=format&fit=crop&fm=jpg&q=82&w=${img.w}`;
   try {
     const res = await fetch(url);
     const type = res.headers.get('content-type') || '';
