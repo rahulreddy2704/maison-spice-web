@@ -37,6 +37,12 @@ else {
 }
 
 if (problems.length) {
+  if (process.env.ALLOW_PLACEHOLDERS === 'true') {
+    console.warn('predeploy: placeholder contact details are still in src/data/site.ts:');
+    console.warn(problems.join('\n'));
+    console.warn('predeploy: ALLOW_PLACEHOLDERS=true, continuing as a PREVIEW build. Do not use for launch.');
+    process.exit(0);
+  }
   console.error('predeploy FAILED: placeholder contact details are still in src/data/site.ts:');
   console.error(problems.join('\n'));
   console.error('Replace them with the real values, then deploy again.');

@@ -62,6 +62,10 @@ Other copy (menu items, prices, reviews, figures) is marked illustrative on the 
 4. Optional: set `PUBLIC_FORM_ENDPOINT` in Vercel to a form service that accepts JSON POST. Without it, reservations open a WhatsApp chat instead (see section 4).
 5. Run `npm run build` and `npm test` locally before deploying.
 
+### Preview deploys with placeholder contacts
+
+To share a preview before the real contact details exist, set `ALLOW_PLACEHOLDERS=true` in Vercel's environment variables. The check still prints every placeholder, then builds anyway and labels the output as a preview. **Remove `ALLOW_PLACEHOLDERS` before launch** so the check blocks placeholders again.
+
 ## 3. Photo sources and licences
 
 Every entry in `src/data/images.json` states its licence.
