@@ -1,0 +1,287 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { hours, reservation, sections, tasting, ui } from '../data/site';
+import { photos, alt } from '../lib/photos';
+
+const file = 'reserve-table.jpg';
+const s = sections.reserve;
+const [titleA, titleB] = s.title;
+const services = Object.keys(reservation.times) as ('Lunch' | 'Dinner')[];
+---
+<section id="reserve" aria-labelledby="reserve-title" class="relative isolate scroll-mt-24 overflow-hidden px-6 py-28 md:px-10 md:py-40">
+  <Image src={photos[file]} alt={alt(file)} loading="lazy" sizes="100vw" class="absolute inset-0 -z-20 size-full object-cover" />
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-char/85"></div>
+
+  <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <Eyebrow n={s.n} label={s.label} />
+      <h2 id="reserve-title" class="mt-6 text-5xl leading-[1.05] md:text-6xl">{titleA}<br /><em class="italic text-saffron">{titleB}</em></h2>
+      <p class="mt-6 text-lg text-cream-dim">{hours.label}</p>
+    </div>
+
+    <div class="lg:col-span-7">
+      <form data-reserve novalidate
+        data-times={JSON.stringify(reservation.times)}
+        data-tasting-days={JSON.stringify(tasting.days)}
+        class="rounded-[var(--radius-panel)] border border-cream/15 bg-char/85 p-6 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] backdrop-blur md:p-10">
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="r-date" class="block text-base font-semibold">{ui.dateLabel}</label>
+            <input id="r-date" name="date" type="date" class="field mt-2" aria-describedby="e-date" />
+            <p id="e-date" data-error class="mt-2 text-sm text-alert" hidden></p>
+          </div>
+
+          <fieldset>
+            <legend class="text-base font-semibold">{ui.serviceLabel}</legend>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              {services.map((sv, i) => (
+                <label class="chip">
+                  <input type="radio" name="service" value={sv} class="peer sr-only" checked={i === 0} />
+                  <span class="chip-face">{sv}</span>
+                </label>
+              ))}
+            </div>
+            <p data-error="service" class="mt-2 text-sm text-alert" hidden></p>
+          </fieldset>
+        </div>
+
+        <fieldset class="mt-6">
+          <legend class="text-base font-semibold">{ui.timeLabel}</legend>
+          <div data-times-list class="mt-2 flex flex-wrap gap-2"></div>
+          <p id="e-time" data-error class="mt-2 text-sm text-alert" hidden></p>
+        </fieldset>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div>
+            <span class="block text-base font-semibold" id="guests-label">{ui.guestsLabel}</span>
+            <div class="mt-2 flex items-center gap-3" role="group" aria-labelledby="guests-label">
+              <button type="button" data-guests="-1" aria-label={ui.guestsMinus} class="stepper">−</button>
+              <output id="r-guests" data-guests-value class="w-10 text-center font-display text-3xl tabular-nums" aria-live="polite">2</output>
+              <button type="button" data-guests="1" aria-label={ui.guestsPlus} class="stepper">+</button>
+            </div>
+            <input type="hidden" name="guests" value="2" />
+            <p data-error="guests" class="mt-2 text-sm text-alert" hidden></p>
+            <a href="#private" data-private-link class="mt-3 inline-block text-sm text-saffron underline underline-offset-4 hover:text-cream">{ui.moreGuests}</a>
+          </div>
+
+          <div>
+            <label for="r-occasion" class="block text-base font-semibold">{ui.occasionLabel}</label>
+            <select id="r-occasion" name="occasion" class="field mt-2">
+              {reservation.occasions.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="r-name" class="block text-base font-semibold">{ui.nameLabel}</label>
+            <input id="r-name" name="name" type="text" autocomplete="name" maxlength="80" class="field mt-2" aria-describedby="e-name" />
+            <p id="e-name" data-error class="mt-2 text-sm text-alert" hidden></p>
+          </div>
+          <div>
+            <label for="r-phone" class="block text-base font-semibold">{ui.phoneLabel}</label>
+            <input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="field mt-2" aria-describedby="e-phone" />
+            <p id="e-phone" data-error class="mt-2 text-sm text-alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <label for="r-dietary" class="block text-base font-semibold">{ui.dietaryLabel}</label>
+          <textarea id="r-dietary" name="dietary" rows="3" maxlength="300" class="field mt-2 resize-y" aria-describedby="e-dietary"></textarea>
+          <p id="e-dietary" data-error class="mt-2 text-sm text-alert" hidden></p>
+        </div>
+
+        <div class="mt-6">
+          <label class="flex items-start gap-3 text-base">
+            <input type="checkbox" name="tasting" data-tasting class="mt-1 size-5 accent-saffron disabled:opacity-50" />
+            <span>
+              <span class="font-semibold">{ui.tastingLabel}</span>
+              <span class="mt-1 block text-sm text-cream-dim" data-tasting-note>{tasting.daysLabel} · dinner</span>
+            </span>
+          </label>
+          <p data-error="tasting" class="mt-2 text-sm text-alert" hidden></p>
+        </div>
+
+        <p data-error="form" class="mt-8 text-sm text-alert" role="alert" hidden></p>
+        <button type="submit" class="mt-4 w-full rounded-full bg-saffron px-7 py-4 font-semibold text-char transition-colors hover:bg-cream disabled:opacity-60">{ui.formSubmit}</button>
+        <p class="mt-4 text-sm text-cream-dim">{ui.formNote}</p>
+      </form>
+
+      <div data-success hidden role="status" class="rounded-[var(--radius-panel)] border border-cream/15 bg-char/85 p-8 md:p-10">
+        <p class="font-display text-3xl" data-success-title>{ui.formSent}</p>
+        <p class="mt-4 text-base text-cream-dim" data-success-text>{ui.formWhatsApp}</p>
+        <a href="#" data-whatsapp-link target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-full bg-saffron px-6 py-3 font-semibold text-char">{ui.openWhatsApp}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Global, not scoped: time chips are injected by the script and need these rules too. */
+  .field { width: 100%; border-radius: var(--radius-input); border: 1px solid rgb(245 237 225 / 0.22); background: var(--color-char); padding: 0.875rem 1rem; font-size: 1rem; color: var(--color-cream); min-height: 3rem; }
+  .field::placeholder { color: var(--color-cream-dim); }
+  .field:focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 2px; }
+  .field[aria-invalid='true'] { border-color: var(--color-alert); }
+  .field:disabled { opacity: 0.5; }
+  .chip { cursor: pointer; }
+  .chip-face { display: grid; place-items: center; min-height: 3rem; border-radius: 999px; border: 1px solid rgb(245 237 225 / 0.25); font-weight: 600; transition: background-color .2s, color .2s; }
+  .chip:hover .chip-face { border-color: var(--color-cream); }
+  .peer:checked + .chip-face { background: var(--color-saffron); color: var(--color-char); border-color: var(--color-saffron); }
+  .peer:focus-visible + .chip-face { outline: 2px solid var(--color-saffron); outline-offset: 3px; }
+  .time-chip { cursor: pointer; }
+  .time-chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .time-chip span { display: inline-grid; place-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid rgb(245 237 225 / 0.25); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .time-chip input:checked + span { background: var(--color-saffron); color: var(--color-char); border-color: var(--color-saffron); }
+  .time-chip input:focus-visible + span { outline: 2px solid var(--color-saffron); outline-offset: 3px; }
+  .time-chip input:disabled + span { opacity: 0.4; }
+  .stepper { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; border: 1px solid rgb(245 237 225 / 0.3); font-size: 1.5rem; line-height: 1; }
+  .stepper:hover:not(:disabled) { border-color: var(--color-saffron); color: var(--color-saffron); }
+  .stepper:focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 3px; }
+  .stepper:disabled { opacity: 0.35; }
+</style>
+
+<script>
+  import { reservation, formEndpoint, ui } from '../data/site';
+  import { kolkataNow, weekdayOf } from '../lib/hours';
+  import { clock } from '../lib/format';
+  import { validateBooking, bookingMessage, whatsappLink, type Booking, type BookingErrors } from '../lib/booking';
+
+  const form = document.querySelector<HTMLFormElement>('[data-reserve]')!;
+  const times = JSON.parse(form.dataset.times!) as Record<string, string[]>;
+  const tastingDays = JSON.parse(form.dataset.tastingDays!) as number[];
+  const date = form.querySelector<HTMLInputElement>('#r-date')!;
+  const tasting = form.querySelector<HTMLInputElement>('[data-tasting]')!;
+  const timesList = form.querySelector<HTMLElement>('[data-times-list]')!;
+  const guestsOut = form.querySelector<HTMLOutputElement>('[data-guests-value]')!;
+  const guestsInput = form.querySelector<HTMLInputElement>('input[name="guests"]')!;
+  const success = document.querySelector<HTMLElement>('[data-success]')!;
+  const successTitle = document.querySelector<HTMLElement>('[data-success-title]')!;
+  const successText = document.querySelector<HTMLElement>('[data-success-text]')!;
+  const waLink = document.querySelector<HTMLAnchorElement>('[data-whatsapp-link]')!;
+  const formError = form.querySelector<HTMLElement>('[data-error="form"]')!;
+  const max = reservation.maxGuests;
+  let guests = 2;
+
+  const today = () => kolkataNow().date;
+  date.min = today();
+
+  const service = () => (form.querySelector<HTMLInputElement>('input[name="service"]:checked')!.value);
+
+  // Time chips come from reservation.times for the chosen service.
+  const renderTimes = () => {
+    timesList.innerHTML = times[service()].map((t) =>
+      `<label class="time-chip"><input type="radio" name="time" value="${t}" /><span>${clock(t)}</span></label>`).join('');
+  };
+
+  // Tasting is only offered at dinner, Thu–Sun (weekday from the selected date, no timezone shift).
+  // wantTasting: set by the "Reserve the tasting menu" link, so the box ticks itself once the date allows it.
+  let wantTasting = false;
+  const syncTasting = () => {
+    const ok = service() === 'Dinner' && !!date.value && tastingDays.includes(weekdayOf(date.value));
+    tasting.disabled = !ok;
+    tasting.checked = ok && wantTasting;
+  };
+  tasting.addEventListener('change', () => { wantTasting = tasting.checked; });
+  document.querySelectorAll<HTMLAnchorElement>('[data-tasting-cta]').forEach((a) => a.addEventListener('click', () => {
+    wantTasting = true;
+    const dinner = form.querySelector<HTMLInputElement>('input[name="service"][value="Dinner"]')!;
+    if (!dinner.checked) { dinner.checked = true; renderTimes(); }
+    syncTasting();
+  }));
+
+  // Each field has an error <p> (id e-<key>) and an input (id r-<key>) that gets aria-invalid.
+  const setError = (key: string, msg?: string) => {
+    const el = document.querySelector<HTMLElement>(`#e-${key}`);
+    if (el) { el.textContent = msg ?? ''; el.hidden = !msg; }
+    document.querySelector<HTMLElement>(`#r-${key}`)?.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  };
+
+  const readBooking = (): Booking => {
+    const fd = new FormData(form);
+    return {
+      date: String(fd.get('date') ?? ''),
+      service: service() as Booking['service'],
+      time: String(fd.get('time') ?? ''),
+      guests,
+      occasion: String(fd.get('occasion') ?? ''),
+      name: String(fd.get('name') ?? ''),
+      phone: String(fd.get('phone') ?? ''),
+      dietary: String(fd.get('dietary') ?? ''),
+      tasting: tasting.checked,
+    };
+  };
+
+  const fieldKeys = ['date', 'time', 'guests', 'name', 'phone', 'dietary'] as const;
+  const showErrors = (errors: BookingErrors) => {
+    fieldKeys.forEach((k) => setError(k, errors[k]));
+    form.querySelector<HTMLElement>('[data-error="tasting"]')!.textContent = errors.tasting ?? '';
+    form.querySelector<HTMLElement>('[data-error="tasting"]')!.hidden = !errors.tasting;
+    formError.textContent = Object.keys(errors).length ? ui.formInvalid : '';
+    formError.hidden = Object.keys(errors).length === 0;
+    const firstField = fieldKeys.find((k) => errors[k]);
+    const target = firstField === undefined
+      ? (errors.tasting ? tasting : undefined)
+      : firstField === 'time' ? form.querySelector<HTMLElement>('input[name="time"]')
+      : firstField === 'guests' ? form.querySelector<HTMLElement>('[data-guests="1"]')
+      : document.querySelector<HTMLElement>(`#r-${firstField}`);
+    target?.focus();
+  };
+
+  // Guests stepper, capped at reservation.maxGuests. Above that, the private-dining link is the route.
+  const setGuests = (n: number) => {
+    guests = Math.min(max, Math.max(1, n));
+    guestsOut.textContent = String(guests);
+    guestsInput.value = String(guests);
+    form.querySelector<HTMLButtonElement>('[data-guests="-1"]')!.disabled = guests <= 1;
+    form.querySelector<HTMLButtonElement>('[data-guests="1"]')!.disabled = guests >= max;
+  };
+  form.querySelectorAll<HTMLButtonElement>('[data-guests]').forEach((b) =>
+    b.addEventListener('click', () => setGuests(guests + Number(b.dataset.guests))));
+  setGuests(2);
+
+  form.querySelectorAll<HTMLInputElement>('input[name="service"]').forEach((r) =>
+    r.addEventListener('change', () => { renderTimes(); syncTasting(); }));
+  date.addEventListener('change', syncTasting);
+  renderTimes();
+  syncTasting();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const booking = readBooking();
+    const errors = validateBooking(booking, today());
+    showErrors(errors);
+    if (Object.keys(errors).length) return;
+
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    submit.disabled = true;
+
+    if (formEndpoint) {
+      try {
+        const res = await fetch(formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(booking) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        success.hidden = false;
+        successTitle.textContent = ui.formSent;
+        successText.textContent = ui.formNote;
+        waLink.hidden = true;
+      } catch {
+        formError.textContent = ui.formFailed;
+        formError.hidden = false;
+      }
+      submit.disabled = false;
+      return;
+    }
+
+    // No backend configured: hand the booking to WhatsApp, pre-filled. Nothing is sent until the guest taps send there.
+    const link = whatsappLink(bookingMessage(booking));
+    form.hidden = true;
+    success.hidden = false;
+    successTitle.textContent = ui.waTitle;
+    successText.textContent = ui.formWhatsApp;
+    waLink.href = link;
+    window.open(link, '_blank', 'noopener');
+    submit.disabled = false;
+  });
+</script>
