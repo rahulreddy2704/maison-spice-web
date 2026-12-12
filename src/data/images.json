@@ -1,0 +1,20 @@
+{
+  "_note": "Unsplash photos (free licence). 'source: draft' = from the original draft (known to work). 'source: added' = new pick, not yet checked; run `npm run images` and replace any that fail with a photo of the same subject.",
+  "images": [
+    { "file": "hero-dining-room.jpg", "id": "1414235077428-338989a2e8c0", "w": 2400, "source": "draft", "use": "Hero only", "alt": "Elegant restaurant dining room in warm light" },
+    { "file": "wide-plates.jpg", "id": "1546833999-b9f581a1996d", "w": 1800, "source": "draft", "use": "Gallery", "alt": "Contemporary Indian dishes on the table" },
+    { "file": "interior-main.jpg", "id": "1517248135467-4c7edcad34c4", "w": 1400, "source": "draft", "use": "Experience section (large)", "alt": "Warm restaurant interior" },
+    { "file": "interior-table.jpg", "id": "1559339352-11d035aa65de", "w": 900, "source": "draft", "use": "Experience section (small)", "alt": "Table set for dinner" },
+    { "file": "reserve-table.jpg", "id": "1482275548304-a58859dc31b7", "w": 2000, "source": "replaced (draft ID 404s)", "use": "Reservation section background", "alt": "Dinner table laid with wine glasses in warm light" },
+
+    { "file": "dish-small-plates.jpg", "id": "1601050690597-df0568f70950", "w": 1200, "source": "added", "use": "Menu tab: small plates", "alt": "Indian small plates and chutneys" },
+    { "file": "dish-tandoor.jpg", "id": "1599487488170-d11ec9c172f0", "w": 1200, "source": "added", "use": "Menu tab: tandoor", "alt": "Tandoori dish with charred edges" },
+    { "file": "dish-mains.jpg", "id": "1585937421612-70a008356fbe", "w": 1200, "source": "added", "use": "Menu tab: mains", "alt": "Rich Indian curry in a copper bowl" },
+    { "file": "dish-dessert.jpg", "id": "1551024601-bec78aea704b", "w": 1200, "source": "added", "use": "Menu tab: desserts", "alt": "Plated dessert" },
+    { "file": "dish-drinks.jpg", "id": "1514362545857-3bc16c4c7d1b", "w": 1200, "source": "added", "use": "Menu tab: coolers", "alt": "Colourful drinks on a bar counter" },
+    { "file": "tasting-plate.jpg", "id": "1631515243349-e0cb75fb8d3a", "w": 1600, "source": "added", "use": "Tasting menu section", "alt": "Fragrant biryani served for the table" },
+    { "file": "private-dining.jpg", "id": "1592861956120-e524fc739696", "w": 1600, "source": "added", "use": "Private dining section", "alt": "Long table set for a private dinner" },
+    { "file": "gallery-chef.jpg", "id": "1577219491135-ce391730fb2c", "w": 1200, "source": "added", "use": "Gallery", "alt": "Chef plating a dish" },
+    { "file": "gallery-spices.jpg", "id": "1596040033229-a9821ebd058d", "w": 1200, "source": "added", "use": "Gallery / story", "alt": "Whole spices in bowls" }
+  ]
+}

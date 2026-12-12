@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+@import "@fontsource-variable/dm-sans";
+
+/* Design tokens. Dark-first: bg-char + text-cream by default; cream sections use bg-cream + text-char. */
+@theme {
+  --color-char: #17120f;
+  --color-char-soft: #231c17;
+  --color-ember: #2e221b;
+  --color-cream: #f5ede1;
+  --color-cream-dim: #cbbfae;   /* secondary text on charcoal */
+  --color-saffron: #e0a04a;     /* accents on charcoal */
+  --color-saffron-dark: #8f5a14;/* saffron text on cream (AA) */
+  --color-chilli: #9b3324;
+  --color-cardamom: #5d6b43;
+  --color-veg: #1f8a3b;
+  --color-nonveg: #8b4a1c;
+
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+
+  --radius-input: 12px;
+  --radius-card: 24px;
+  --radius-panel: 36px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { background: var(--color-char); color: var(--color-cream); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body { font-size: 1rem; line-height: 1.65; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
+  ::selection { background: var(--color-saffron); color: var(--color-char); }
+  :focus-visible { outline: 2px solid var(--color-saffron); outline-offset: 3px; }
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
