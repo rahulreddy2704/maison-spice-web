@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Eyebrow from './Eyebrow.astro';
+import { gallery, sections, ui } from '../data/site';
+import { photos, alt } from '../lib/photos';
+
+const s = sections.gallery;
+const [titleA, titleB] = s.title;
+// Grid placement: one large tile, two smaller ones (asymmetric on desktop).
+const spans = ['col-span-2 row-span-2 md:col-span-7 md:row-span-2', 'md:col-span-5', 'md:col-span-5'];
+---
+<section id="gallery" aria-labelledby="gallery-title" class="px-6 py-28 md:px-10 md:py-40">
+  <div class="mx-auto max-w-6xl">
+    <Eyebrow n={s.n} label={s.label} />
+    <h2 id="gallery-title" class="mt-6 text-5xl leading-[1.05] md:text-6xl">{titleA}<br /><em class="italic text-saffron">{titleB}</em></h2>
+
+    <div class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-12 md:auto-rows-[240px]">
+      {gallery.map((file, i) => (
+        <button type="button" data-open={i} aria-label={`Open photo: ${alt(file)}`}
+          class={`group relative overflow-hidden rounded-[var(--radius-card)] bg-char-soft ${spans[i] ?? ''}`}>
+          <Image src={photos[file]} alt="" loading="lazy" sizes="(min-width:768px) 50vw, 100vw" class="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105" />
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <dialog id="lightbox" aria-label={s.label} class="m-auto max-h-none w-[min(96vw,1100px)] bg-transparent p-0 text-cream backdrop:bg-char/90 backdrop:backdrop-blur-sm">
+    <div class="relative flex flex-col items-center gap-4 p-4">
+      <div class="flex w-full justify-between gap-3">
+        <button type="button" data-prev class="rounded-full border border-cream/25 bg-char px-5 py-2.5 text-sm font-semibold">{ui.galleryPrev}</button>
+        <button type="button" data-close class="rounded-full border border-cream/25 bg-char px-5 py-2.5 text-sm font-semibold">{ui.galleryClose}</button>
+        <button type="button" data-next class="rounded-full border border-cream/25 bg-char px-5 py-2.5 text-sm font-semibold">{ui.galleryNext}</button>
+      </div>
+      {gallery.map((file) => (
+        <figure data-slide class="w-full" hidden>
+          <Image src={photos[file]} alt={alt(file)} loading="lazy" sizes="96vw" class="mx-auto max-h-[78vh] w-auto max-w-full rounded-[var(--radius-card)] object-contain" />
+        </figure>
+      ))}
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement;
+  const slides = Array.from(dlg.querySelectorAll<HTMLElement>('[data-slide]'));
+  let index = 0;
+  const lenis = () => (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
+
+  const show = (i: number) => {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => { s.hidden = n !== index; });
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      show(Number(btn.dataset.open));
+      dlg.showModal(); // native: Escape closes, focus is trapped and returned to the trigger
+      lenis()?.stop();
+    });
+  });
+  dlg.querySelector('[data-prev]')!.addEventListener('click', () => show(index - 1));
+  dlg.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1));
+  dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+  // Click on the backdrop (outside the content box) closes.
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => lenis()?.start());
+</script>
