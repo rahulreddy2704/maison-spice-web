@@ -1,0 +1,38 @@
+---
+import { brand, contact, nav, ui } from '../data/site';
+import { whatsappLink } from '../lib/booking';
+
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-cream/10 px-6 pb-10 pt-20 md:px-10">
+  <div class="mx-auto max-w-6xl">
+    <p aria-hidden="true" class="font-display text-[clamp(3.5rem,14vw,11rem)] leading-[0.9] tracking-tight text-cream">{brand.name}</p>
+
+    <div class="mt-14 grid gap-10 md:grid-cols-3">
+      <div>
+        <p class="text-sm font-semibold text-saffron">{ui.exploreLabel}</p>
+        <ul class="mt-4 space-y-2 text-base">
+          {nav.map((l) => <li><a href={l.href} class="text-cream-dim hover:text-cream">{l.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-saffron">{ui.contactLabel}</p>
+        <ul class="mt-4 space-y-2 text-base">
+          <li><a href={whatsappLink('')} target="_blank" rel="noopener noreferrer" class="text-cream-dim hover:text-cream">{ui.whatsappLabel}<span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="text-cream-dim hover:text-cream">{contact.phone}</a></li>
+          <li><a href={`mailto:${contact.email}`} class="break-all text-cream-dim hover:text-cream">{contact.email}</a></li>
+          <li><a href={contact.instagram} target="_blank" rel="noopener noreferrer" class="text-cream-dim hover:text-cream">{ui.instagramLabel}<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full border border-cream/20 px-3 py-1.5 text-sm text-cream-dim">
+          <span class="size-1.5 rounded-full bg-saffron" aria-hidden="true"></span>{brand.conceptBadge}
+        </p>
+        <p class="mt-4 text-base text-cream-dim">{brand.conceptNote}</p>
+        <p class="mt-4 text-base text-cream-dim">{ui.madeBy} <a href={brand.agency.url} target="_blank" rel="noopener noreferrer" class="text-cream underline underline-offset-4 hover:text-saffron">{brand.agency.name}<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+
+    <p class="mt-16 text-sm text-cream-dim">© {year} {brand.name}. All rights reserved.</p>
+  </div>
+</footer>
