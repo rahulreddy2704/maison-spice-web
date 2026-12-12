@@ -98,7 +98,7 @@ const services = Object.keys(reservation.times) as ('Lunch' | 'Dinner')[];
             <input type="checkbox" name="tasting" data-tasting class="mt-1 size-5 accent-saffron disabled:opacity-50" />
             <span>
               <span class="font-semibold">{ui.tastingLabel}</span>
-              <span class="mt-1 block text-sm text-cream-dim" data-tasting-note>{tasting.daysLabel} · dinner</span>
+              <span class="mt-1 block text-sm text-cream-dim" data-tasting-note>{tasting.daysLabel}</span>
             </span>
           </label>
           <p data-error="tasting" class="mt-2 text-sm text-alert" hidden></p>

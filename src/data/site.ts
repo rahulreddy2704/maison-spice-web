@@ -169,12 +169,12 @@ export const menuNote = 'Sample menu for this concept site. Prices are illustrat
 export const tasting = {
   eyebrow: 'The tasting menu',
   title: ['Seven courses.', 'One journey across India.'],
-  body: 'A chef-led journey from the coasts to the hills, changing with the seasons. Served Thursday to Sunday at dinner.',
+  body: 'A chef-led journey from the coasts to the hills, changing with the seasons. Served Thursday to Sunday, dinner only.',
   courses: ['Amuse: dahi puri', 'Coastal: prawn koliwada', 'Fire: tandoori course', 'Palate cleanser: kokum granita', 'Main: dum ki biryani', 'Pre-dessert: filter-coffee kulfi', 'Dessert: double ka meetha'],
   prices: [ { label: 'Vegetarian', price: 2800, veg: true }, { label: 'Non-vegetarian', price: 3200, veg: false } ], // illustrative, per person
   image: 'tasting-plate.jpg',
   days: [0, 4, 5, 6], // 0 = Sunday. Thursday to Sunday only, dinner service only.
-  daysLabel: 'Thu–Sun only',
+  daysLabel: 'Thursday to Sunday, dinner only',
 };
 
 export const experience = {

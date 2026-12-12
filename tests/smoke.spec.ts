@@ -150,13 +150,13 @@ test.describe('reservation form', () => {
     await expect(page.getByRole('link', { name: 'More than 10 guests? Ask about private dining' })).toBeVisible();
   });
 
-  test('tasting option is disabled on a Monday with a visible Thu–Sun note, and enabled on Saturday dinner', async ({ page }) => {
+  test('tasting option is disabled on a Monday with a visible Thursday to Sunday note, and enabled on Saturday dinner', async ({ page }) => {
     await open(page);
     await page.locator('input[name="service"][value="Dinner"]').check({ force: true });
     await page.locator('#r-date').fill('2026-12-14'); // Monday
     const tasting = page.locator('[data-tasting]');
     await expect(tasting).toBeDisabled();
-    await expect(page.locator('[data-tasting-note]')).toContainText('Thu–Sun only');
+    await expect(page.locator('[data-tasting-note]')).toContainText('Thursday to Sunday, dinner only');
 
     await page.locator('#r-date').fill('2026-12-12'); // Saturday
     await expect(tasting).toBeEnabled();
