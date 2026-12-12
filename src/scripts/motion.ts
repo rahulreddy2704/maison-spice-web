@@ -20,8 +20,12 @@ if (!reduce) {
 
   gsap.utils.toArray<HTMLElement>('[data-reveal-words]').forEach((el) => {
     const words = el.textContent!.trim().split(/\s+/);
-    el.innerHTML = words.map((w) => `<span class="inline-block opacity-15">${w}</span>`).join(' ');
-    gsap.to(el.children, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    // Words start in cream-dim (passes contrast) and settle to cream, instead of fading from opacity 0.15.
+    const css = getComputedStyle(document.documentElement);
+    const dim = css.getPropertyValue('--color-cream-dim').trim();
+    const full = css.getPropertyValue('--color-cream').trim();
+    el.innerHTML = words.map((w) => `<span class="inline-block">${w}</span>`).join(' ');
+    gsap.fromTo(el.children, { color: dim }, { color: full, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
   });
 
   // Parallax: element drifts ±6% against its own frame (wrapper must be overflow-hidden, element scaled ~1.15).
