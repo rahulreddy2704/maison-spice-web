@@ -1,0 +1,35 @@
+// Fails the deploy while the contact block in src/data/site.ts still holds placeholder values.
+// Wired into vercel.json as part of the build command, so a placeholder can never reach production.
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const source = await readFile(path.join(root, 'src/data/site.ts'), 'utf8');
+const block = source.match(/export const contact = \{([\s\S]*?)\n\};/)?.[1];
+
+if (block === undefined) {
+  console.error('predeploy: could not find `export const contact = {...}` in src/data/site.ts');
+  process.exit(1);
+}
+
+const placeholders = [
+  ['WhatsApp number is a dummy', /whatsapp: '\d*0{6,}\d*'/],
+  ['phone is a dummy', /phone: '[^']*90000 00000/],
+  ['email uses the reserved .example domain', /email: '[^']*\.example'/],
+  ['Instagram link is still "#"', /instagram: '#'/],
+  ['address is still the example address', /Example Avenue/],
+];
+
+const problems = placeholders.flatMap(([label, pattern]) => {
+  const line = block.split('\n').find((l) => pattern.test(l));
+  return line ? [`  - ${label}: ${line.trim()}`] : [];
+});
+
+if (problems.length) {
+  console.error('predeploy FAILED: placeholder contact details are still in src/data/site.ts:');
+  console.error(problems.join('\n'));
+  console.error('Replace them with the real values, then deploy again.');
+  process.exit(1);
+}
+console.log('predeploy: contact details look real. OK.');

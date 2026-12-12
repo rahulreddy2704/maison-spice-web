@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "predeploy": "node scripts/predeploy-check.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "images": "node scripts/download-images.mjs",
