@@ -10,7 +10,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
 const jsonLd = JSON.stringify(restaurantJsonLd(Astro.site?.href ?? canonical.href)).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="en-IN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Static output: Vercel serves dist/ directly, no adapter needed.
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://maison-spice.vercel.app',
+  site: 'https://maison-spice.vercel.app', // keep equal to siteUrl in src/data/site.ts
   output: 'static',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },

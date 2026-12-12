@@ -1,6 +1,10 @@
 // All page content. EVERYTHING is illustrative concept content for a fictional restaurant.
 // Keep "illustrative" labels on prices and reviews. No awards, ratings or press claims.
 
+// Canonical address of the live site. Used for canonical links, Open Graph, the sitemap and JSON-LD.
+// Must match astro.config.mjs (site) and public/robots.txt: scripts/predeploy-check.mjs fails if they differ.
+export const siteUrl = 'https://maison-spice.vercel.app';
+
 export const brand = {
   name: 'Maison Spice',
   monogram: 'MS',

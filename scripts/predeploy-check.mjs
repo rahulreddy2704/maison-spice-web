@@ -26,6 +26,16 @@ const problems = placeholders.flatMap(([label, pattern]) => {
   return line ? [`  - ${label}: ${line.trim()}`] : [];
 });
 
+// The canonical URL must match in site.ts, astro.config.mjs and robots.txt (sitemap line).
+const siteUrl = source.match(/export const siteUrl = '([^']+)'/)?.[1];
+const config = await readFile(path.join(root, 'astro.config.mjs'), 'utf8');
+const robots = await readFile(path.join(root, 'public/robots.txt'), 'utf8');
+if (!siteUrl) problems.push('  - siteUrl is missing from src/data/site.ts');
+else {
+  if (!config.includes(`site: '${siteUrl}'`)) problems.push(`  - astro.config.mjs site is not ${siteUrl}`);
+  if (!robots.includes(`Sitemap: ${siteUrl}/sitemap-index.xml`)) problems.push(`  - robots.txt sitemap line is not ${siteUrl}`);
+}
+
 if (problems.length) {
   console.error('predeploy FAILED: placeholder contact details are still in src/data/site.ts:');
   console.error(problems.join('\n'));
