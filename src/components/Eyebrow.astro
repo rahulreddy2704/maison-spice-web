@@ -1,0 +1,9 @@
+---
+// Numbered section eyebrow: "001 • Our story". Saffron on charcoal is bold (AA); saffron-dark on cream.
+interface Props { n: string; label: string; tone?: 'dark' | 'cream'; }
+const { n, label, tone = 'dark' } = Astro.props;
+---
+<p class:list={['flex items-center gap-3 text-sm font-semibold tracking-wide', tone === 'cream' ? 'text-saffron-dark' : 'text-saffron']}>
+  <span class="size-2 rounded-full bg-current" aria-hidden="true"></span>
+  <span>{n} • {label}</span>
+</p>

@@ -1,0 +1,14 @@
+---
+// FSSAI food marks. Veg: green square with green dot. Non-veg: brown square with brown triangle.
+// Sits on a cream chip so the brown stays visible on charcoal.
+interface Props { veg: boolean; }
+const { veg } = Astro.props;
+---
+<span class="inline-grid size-7 shrink-0 place-items-center rounded-md bg-cream" role="img" aria-label={veg ? 'Vegetarian' : 'Non-vegetarian'}>
+  <svg viewBox="0 0 20 20" class:list={['size-5', veg ? 'text-veg' : 'text-nonveg']} aria-hidden="true" focusable="false">
+    <rect x="1.5" y="1.5" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" />
+    {veg
+      ? <circle cx="10" cy="10" r="4" fill="currentColor" />
+      : <path d="M10 5.5 L14.5 14 H5.5 Z" fill="currentColor" />}
+  </svg>
+</span>
