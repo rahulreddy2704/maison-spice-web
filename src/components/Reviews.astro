@@ -1,0 +1,46 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { reviews, sections, ui } from '../data/site';
+
+const s = sections.reviews;
+const [titleA, titleB] = s.title;
+---
+<section id="reviews" aria-labelledby="reviews-title" class="px-6 py-28 md:px-10 md:py-40">
+  <div class="mx-auto max-w-6xl">
+    <Eyebrow n={s.n} label={s.label} />
+    <h2 id="reviews-title" class="mt-6 text-5xl leading-[1.05] md:text-6xl">{titleA} <em class="italic text-saffron">{titleB}</em></h2>
+
+    <div data-carousel class="mt-14 max-w-4xl">
+      <div aria-live="polite" class="min-h-[14rem]">
+        {reviews.map((r, i) => (
+          <figure data-slide hidden={i !== 0} class="m-0">
+            <blockquote class="font-display text-3xl italic leading-snug md:text-5xl">“{r.quote}”</blockquote>
+            <figcaption class="mt-8 text-base text-cream-dim"><span class="font-semibold text-cream">{r.name}</span> · {r.role}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <button type="button" data-prev aria-label={ui.reviewPrev} class="grid size-12 place-items-center rounded-full border border-cream/25 text-xl transition-colors hover:border-saffron hover:text-saffron">←</button>
+        <p class="min-w-16 text-center text-base tabular-nums text-cream-dim" data-position aria-hidden="true">1 / {reviews.length}</p>
+        <button type="button" data-next aria-label={ui.reviewNext} class="grid size-12 place-items-center rounded-full border border-cream/25 text-xl transition-colors hover:border-saffron hover:text-saffron">→</button>
+        <p class="ml-auto text-sm text-cream-dim">{s.caption}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-carousel]')!;
+  const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+  const position = root.querySelector<HTMLElement>('[data-position]')!;
+  let index = 0;
+
+  const show = (i: number) => {
+    index = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => { s.hidden = n !== index; });
+    position.textContent = `${index + 1} / ${slides.length}`;
+  };
+  root.querySelector('[data-prev]')!.addEventListener('click', () => show(index - 1));
+  root.querySelector('[data-next]')!.addEventListener('click', () => show(index + 1));
+</script>
