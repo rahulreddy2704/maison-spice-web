@@ -8,17 +8,22 @@ export const brand = {
   seoTitle: 'Maison Spice | Contemporary Indian dining in Jubilee Hills, Hyderabad',
   seoDescription: 'Regional Indian recipes, reimagined with seasonal ingredients. Tasting menu, private dining and reservations. A concept restaurant website by Smanv Info Tech.',
   conceptNote: 'Concept website by Smanv Info Tech. Restaurant, menu, prices and reviews are illustrative.',
+  conceptBadge: 'Concept site · all details illustrative',
   agency: { name: 'Smanv Info Tech Private Limited', url: 'https://smanvit.com' },
 };
 
+// ALL contact details live here. scripts/predeploy-check.mjs fails the build while any value is still a placeholder.
 export const contact = {
-  whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '910000000000',
+  whatsapp: '910000000000', // digits only, country code first, e.g. 919812345678
   phone: '+91 90000 00000',
   email: 'hello@maisonspice.example',
   address: ['12, Example Avenue', 'Jubilee Hills, Hyderabad', 'Telangana, India'],
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jubilee+Hills+Hyderabad',
   instagram: '#',
 };
+
+// Optional form backend (PUBLIC_FORM_ENDPOINT). When empty, reservations open WhatsApp instead.
+export const formEndpoint: string = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 
 // 24h times, Asia/Kolkata. Open daily.
 export const hours = {
@@ -97,8 +102,10 @@ export const tasting = {
   title: ['Seven courses.', 'One journey across India.'],
   body: 'A chef-led journey from the coasts to the hills, changing with the seasons. Served Thursday to Sunday at dinner.',
   courses: ['Amuse: dahi puri', 'Coastal: prawn koliwada', 'Fire: tandoori course', 'Palate cleanser: kokum granita', 'Main: dum ki biryani', 'Pre-dessert: filter-coffee kulfi', 'Dessert: double ka meetha'],
-  prices: [ { label: 'Vegetarian', price: 2800 }, { label: 'Non-vegetarian', price: 3200 } ], // illustrative, per person
+  prices: [ { label: 'Vegetarian', price: 2800, veg: true }, { label: 'Non-vegetarian', price: 3200, veg: false } ], // illustrative, per person
   image: 'tasting-plate.jpg',
+  days: [0, 4, 5, 6], // 0 = Sunday. Thursday to Sunday only, dinner service only.
+  daysLabel: 'Thu–Sun only',
 };
 
 export const experience = {
