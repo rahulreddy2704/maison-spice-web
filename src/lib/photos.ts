@@ -41,3 +41,5 @@ const entry = (file: string): Entry => {
 };
 export const alt = (file: string): string => entry(file).alt;
 export const credit = (file: string): string | undefined => (entry(file) as Entry & { credit?: string }).credit;
+// Photos whose licence requires a visible credit (CC BY-SA). Shown in the footer.
+export const attributions = manifest.images.filter((i) => i.licence.includes('attribution required')) as (Entry & { credit: string; creditUrl: string })[];

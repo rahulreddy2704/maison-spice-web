@@ -1,6 +1,7 @@
 ---
 import { brand, contact, nav, ui } from '../data/site';
 import { whatsappLink } from '../lib/booking';
+import { attributions } from '../lib/photos';
 
 const year = new Date().getFullYear();
 ---
@@ -33,6 +34,14 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
+    {attributions.length > 0 && (
+      <div class="mt-12 text-sm text-cream-dim">
+        <p class="font-semibold text-saffron">{ui.photoCredits}</p>
+        <ul class="mt-2 space-y-1">
+          {attributions.map((a) => <li><a href={a.creditUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-cream">{a.credit}<span class="sr-only"> (opens in a new tab)</span></a></li>)}
+        </ul>
+      </div>
+    )}
     <p class="mt-16 text-sm text-cream-dim">© {year} {brand.name}. All rights reserved.</p>
   </div>
 </footer>

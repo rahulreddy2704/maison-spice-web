@@ -110,6 +110,7 @@ export const ui = {
   exploreLabel: 'Explore',
   contactLabel: 'Contact',
   madeBy: 'Website by',
+  photoCredits: 'Photo credits',
   notFoundTitle: 'We could not find that table.',
   notFoundBody: 'The link may be old, or the page may have moved. Head back to the table.',
   notFoundCta: 'Back to the homepage',

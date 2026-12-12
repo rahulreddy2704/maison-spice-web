@@ -1,19 +1,134 @@
 {
   "_note": "Every entry states its licence. Unsplash photos use the Unsplash licence (free for commercial use, no attribution required). The one Wikimedia Commons photo (dish-dessert) is CC BY-SA 4.0: its credit is shown on the page footer. 'source: draft' = from the original draft; 'source: added' = picked and checked by preview; 'source: replaced' = swapped in after a check. Run `npm run images` after editing ids.",
   "images": [
-    { "file": "hero-dining-room.jpg", "id": "1414235077428-338989a2e8c0", "w": 2400, "licence": "Unsplash licence", "source": "draft", "use": "Hero only", "alt": "Elegant restaurant dining room in warm light" },
-    { "file": "wide-plates.jpg", "id": "1546833999-b9f581a1996d", "w": 1800, "licence": "Unsplash licence", "source": "draft", "use": "Gallery", "alt": "Contemporary Indian dishes on the table" },
-    { "file": "interior-main.jpg", "id": "1517248135467-4c7edcad34c4", "w": 1400, "licence": "Unsplash licence", "source": "draft", "use": "Experience section (large)", "alt": "Warm restaurant interior" },
-    { "file": "interior-table.jpg", "id": "1559339352-11d035aa65de", "w": 900, "licence": "Unsplash licence", "source": "draft", "use": "Experience section (small)", "alt": "Table set for dinner" },
-    { "file": "reserve-table.jpg", "id": "1482275548304-a58859dc31b7", "w": 2000, "licence": "Unsplash licence", "source": "replaced (draft ID 404s)", "use": "Reservation section background", "alt": "Dinner table laid with wine glasses in warm light" },
-    { "file": "dish-small-plates.jpg", "id": "1601050690597-df0568f70950", "w": 1200, "licence": "Unsplash licence", "source": "added", "use": "Menu tab: small plates", "alt": "Indian small plates and chutneys" },
-    { "file": "dish-tandoor.jpg", "id": "1599487488170-d11ec9c172f0", "w": 1200, "licence": "Unsplash licence", "source": "added", "use": "Menu tab: tandoor", "alt": "Tandoori dish with charred edges" },
-    { "file": "dish-mains.jpg", "id": "1585937421612-70a008356fbe", "w": 1200, "licence": "Unsplash licence", "source": "added", "use": "Menu tab: mains", "alt": "Rich Indian curry in a copper bowl" },
-    { "file": "dish-dessert.jpg", "id": "", "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Gulab_Jamun_as_a_Diwali_Sweet.jpg/960px-Gulab_Jamun_as_a_Diwali_Sweet.jpg", "credit": "Gulab jamun by Yakshitha, Wikimedia Commons, CC BY-SA 4.0", "licence": "CC BY-SA 4.0 (attribution required, shown in footer)", "w": 960, "source": "wikimedia; no suitable Unsplash photo found after several searches", "use": "Menu tab: desserts", "alt": "Gulab jamun soaking in syrup in a steel bowl" },
-    { "file": "dish-drinks.jpg", "id": "1655476148304-1d1214683af4", "w": 1200, "licence": "Unsplash licence", "source": "replaced (was CC BY-SA cocktail-style photo; now mango lassi, non-alcoholic)", "use": "Menu tab: coolers (non-alcoholic)", "alt": "Mango lassi being poured into a glass" },
-    { "file": "tasting-plate.jpg", "id": "1631515243349-e0cb75fb8d3a", "w": 1600, "licence": "Unsplash licence", "source": "added", "use": "Tasting menu section", "alt": "Fragrant biryani served for the table" },
-    { "file": "private-dining.jpg", "id": "1762806883627-4bcbfad98a2c", "w": 1600, "licence": "Unsplash licence", "source": "replaced (was a casual group dinner); restaurant table under warm lamp, no people", "use": "Private dining section", "alt": "Restaurant table set for dinner, lit by a warm table lamp" },
-    { "file": "gallery-chef.jpg", "id": "1577219491135-ce391730fb2c", "w": 1200, "licence": "Unsplash licence", "source": "added", "use": "Gallery", "alt": "Chef plating a dish" },
-    { "file": "gallery-spices.jpg", "id": "1596040033229-a9821ebd058d", "w": 1200, "licence": "Unsplash licence", "source": "added", "use": "Gallery / story", "alt": "Whole spices in bowls" }
+    {
+      "file": "hero-dining-room.jpg",
+      "id": "1414235077428-338989a2e8c0",
+      "w": 2400,
+      "licence": "Unsplash licence",
+      "source": "draft",
+      "use": "Hero only",
+      "alt": "Elegant restaurant dining room in warm light"
+    },
+    {
+      "file": "wide-plates.jpg",
+      "id": "1546833999-b9f581a1996d",
+      "w": 1800,
+      "licence": "Unsplash licence",
+      "source": "draft",
+      "use": "Gallery",
+      "alt": "Contemporary Indian dishes on the table"
+    },
+    {
+      "file": "interior-main.jpg",
+      "id": "1517248135467-4c7edcad34c4",
+      "w": 1400,
+      "licence": "Unsplash licence",
+      "source": "draft",
+      "use": "Experience section (large)",
+      "alt": "Warm restaurant interior"
+    },
+    {
+      "file": "interior-table.jpg",
+      "id": "1559339352-11d035aa65de",
+      "w": 900,
+      "licence": "Unsplash licence",
+      "source": "draft",
+      "use": "Experience section (small)",
+      "alt": "Table set for dinner"
+    },
+    {
+      "file": "reserve-table.jpg",
+      "id": "1482275548304-a58859dc31b7",
+      "w": 2000,
+      "licence": "Unsplash licence",
+      "source": "replaced (draft ID 404s)",
+      "use": "Reservation section background",
+      "alt": "Dinner table laid with wine glasses in warm light"
+    },
+    {
+      "file": "dish-small-plates.jpg",
+      "id": "1601050690597-df0568f70950",
+      "w": 1200,
+      "licence": "Unsplash licence",
+      "source": "added",
+      "use": "Menu tab: small plates",
+      "alt": "Indian small plates and chutneys"
+    },
+    {
+      "file": "dish-tandoor.jpg",
+      "id": "1599487488170-d11ec9c172f0",
+      "w": 1200,
+      "licence": "Unsplash licence",
+      "source": "added",
+      "use": "Menu tab: tandoor",
+      "alt": "Tandoori dish with charred edges"
+    },
+    {
+      "file": "dish-mains.jpg",
+      "id": "1585937421612-70a008356fbe",
+      "w": 1200,
+      "licence": "Unsplash licence",
+      "source": "added",
+      "use": "Menu tab: mains",
+      "alt": "Rich Indian curry in a copper bowl"
+    },
+    {
+      "file": "dish-dessert.jpg",
+      "id": "",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Gulab_Jamun_as_a_Diwali_Sweet.jpg/960px-Gulab_Jamun_as_a_Diwali_Sweet.jpg",
+      "credit": "Gulab jamun by Yakshitha, Wikimedia Commons, CC BY-SA 4.0",
+      "licence": "CC BY-SA 4.0 (attribution required, shown in footer)",
+      "w": 960,
+      "source": "wikimedia; no suitable Unsplash photo found after several searches",
+      "use": "Menu tab: desserts",
+      "alt": "Gulab jamun soaking in syrup in a steel bowl",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Gulab_Jamun_as_a_Diwali_Sweet.jpg"
+    },
+    {
+      "file": "dish-drinks.jpg",
+      "id": "1655476148304-1d1214683af4",
+      "w": 1200,
+      "licence": "Unsplash licence",
+      "source": "replaced (was CC BY-SA cocktail-style photo; now mango lassi, non-alcoholic)",
+      "use": "Menu tab: coolers (non-alcoholic)",
+      "alt": "Mango lassi being poured into a glass"
+    },
+    {
+      "file": "tasting-plate.jpg",
+      "id": "1631515243349-e0cb75fb8d3a",
+      "w": 1600,
+      "licence": "Unsplash licence",
+      "source": "added",
+      "use": "Tasting menu section",
+      "alt": "Fragrant biryani served for the table"
+    },
+    {
+      "file": "private-dining.jpg",
+      "id": "1762806883627-4bcbfad98a2c",
+      "w": 1600,
+      "licence": "Unsplash licence",
+      "source": "replaced (was a casual group dinner); restaurant table under warm lamp, no people",
+      "use": "Private dining section",
+      "alt": "Restaurant table set for dinner, lit by a warm table lamp"
+    },
+    {
+      "file": "gallery-chef.jpg",
+      "id": "1577219491135-ce391730fb2c",
+      "w": 1200,
+      "licence": "Unsplash licence",
+      "source": "added",
+      "use": "Gallery",
+      "alt": "Chef plating a dish"
+    },
+    {
+      "file": "gallery-spices.jpg",
+      "id": "1596040033229-a9821ebd058d",
+      "w": 1200,
+      "licence": "Unsplash licence",
+      "source": "added",
+      "use": "Gallery / story",
+      "alt": "Whole spices in bowls"
+    }
   ]
 }
