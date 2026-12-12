@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { brand, ui } from '../data/site';
+---
+<Base title={`Page not found | ${brand.name}`} description={`Page not found. ${brand.name} is a concept restaurant website by Smanv Info Tech.`}>
+  <main class="relative isolate flex min-h-[100svh] items-center overflow-hidden px-6 py-24 md:px-10">
+    <div aria-hidden="true" class="anim-glow absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(80vmin,640px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-saffron/15 blur-3xl"></div>
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-display text-[clamp(6rem,22vw,14rem)] leading-none text-saffron/90" aria-hidden="true">404</p>
+      <h1 class="mt-4 text-4xl md:text-5xl">{ui.notFoundTitle}</h1>
+      <p class="mx-auto mt-6 max-w-lg text-lg text-cream-dim">{ui.notFoundBody}</p>
+      <a href="/" class="mt-10 inline-flex rounded-full bg-saffron px-7 py-4 font-semibold text-char transition-colors hover:bg-cream">{ui.notFoundCta}</a>
+    </div>
+  </main>
+</Base>
