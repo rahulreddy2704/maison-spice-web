@@ -19,20 +19,20 @@ const file = 'hero-dining-room.jpg';
   <div aria-hidden="true" class="anim-glow absolute left-1/2 top-[38%] -z-10 aspect-square w-[min(90vmin,720px)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-saffron)_24%,transparent),transparent)]"></div>
 
   <div class="mx-auto w-full max-w-6xl">
-    <p class="anim-rise mb-6 inline-flex items-center gap-2 rounded-full border border-cream/20 bg-char/60 px-4 py-2 text-sm text-cream-dim backdrop-blur">
+    <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-cream/20 bg-char/60 px-4 py-2 text-sm text-cream-dim backdrop-blur">
       <span class="size-1.5 rounded-full bg-saffron" aria-hidden="true"></span>{brand.conceptBadge}
     </p>
-    <p class="anim-rise text-base text-cream-dim" style="animation-delay:.04s">{hero.eyebrow}</p>
+    <p class="text-base text-cream-dim">{hero.eyebrow}</p>
     <h1 id="hero-title" class="mt-4 text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.98]">
-      <span class="block anim-rise" style="animation-delay:.08s">{hero.title[0]}</span>
-      <span class="anim-rise block italic text-saffron" style="animation-delay:.12s">{hero.title[1]}</span>
+      <span class="block">{hero.title[0]}</span>
+      <span class="block italic text-saffron">{hero.title[1]}</span>
     </h1>
-    <p class="anim-rise mt-8 max-w-xl text-lg text-cream-dim md:text-xl" style="animation-delay:.16s">{hero.body}</p>
+    <p class="mt-8 max-w-xl text-lg text-cream-dim md:text-xl">{hero.body}</p>
 
-    <div class="anim-rise mt-10 flex flex-wrap items-center gap-4" style="animation-delay:.2s">
+    <div class="mt-10 flex flex-wrap items-center gap-4">
       <a href={hero.primaryCta.href} class="rounded-full bg-saffron px-7 py-4 font-semibold text-char transition-colors hover:bg-cream">{hero.primaryCta.label}</a>
       <a href={hero.secondaryCta.href} class="rounded-full border border-cream/30 px-7 py-4 font-semibold text-cream transition-colors hover:border-cream">{hero.secondaryCta.label}</a>
     </div>
-    <p class="anim-rise mt-6 text-sm text-cream-dim" style="animation-delay:.24s">{hours.label}</p>
+    <p class="mt-6 text-sm text-cream-dim">{hours.label}</p>
   </div>
 </section>

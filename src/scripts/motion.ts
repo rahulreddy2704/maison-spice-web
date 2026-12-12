@@ -7,7 +7,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (!reduce) {
+// Runs after load so the hero paints first (the scroll setup was delaying LCP). Hero text has no reveal.
+const init = () => {
   const lenis = new Lenis({ lerp: 0.1 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -29,9 +30,6 @@ if (!reduce) {
   });
 
   // Parallax: element drifts ±6% against its own frame (wrapper must be overflow-hidden, element scaled ~1.15).
-  // Lazy images change the layout after the triggers measured it; measure again once the page has loaded.
-  window.addEventListener('load', () => ScrollTrigger.refresh());
-
   gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
     gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement!, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
@@ -41,4 +39,9 @@ if (!reduce) {
     const obj = { v: 0 };
     gsap.to(obj, { v: end, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => { el.textContent = Math.round(obj.v).toString(); } });
   });
+};
+
+if (!reduce) {
+  if (document.readyState === 'complete') init();
+  else window.addEventListener('load', init);
 }
