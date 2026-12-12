@@ -24,6 +24,11 @@ if (!reduce) {
     gsap.to(el.children, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
   });
 
+  // Parallax: element drifts ±6% against its own frame (wrapper must be overflow-hidden, element scaled ~1.15).
+  gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+    gsap.fromTo(el, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el.parentElement!, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
   gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
     const end = Number(el.dataset.count);
     const obj = { v: 0 };
