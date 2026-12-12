@@ -52,6 +52,71 @@ export const hero = {
   secondaryCta: { label: 'See the menu', href: '#menu' },
 };
 
+// Section eyebrows (number • label) and headline lines. Components read these, never hard-code copy.
+export const sections = {
+  story: { n: '001', label: 'Our story' },
+  menu: { n: '002', label: 'The menu', title: ['Plates made to', 'be shared.'] },
+  tasting: { n: '003', label: 'Tasting menu' },
+  room: { n: '004', label: 'The room' },
+  private: { n: '005', label: 'Private dining' },
+  gallery: { n: '006', label: 'From the kitchen', title: ['A look inside', 'the kitchen.'] },
+  reviews: { n: '007', label: 'Guest notes', title: ['Words from', 'our guests.'], caption: 'Illustrative guest reviews' },
+  reserve: { n: '008', label: 'Reserve', title: ['Reserve', 'your table.'] },
+  visit: { n: '009', label: 'Find us', title: ['Find us in', 'Jubilee Hills.'] },
+  faq: { n: '010', label: 'Good to know', title: ['Questions,', 'answered.'] },
+} as const;
+
+// Interface labels shared by components.
+export const ui = {
+  statsNote: 'Figures are illustrative.',
+  vegOnly: 'Veg only',
+  tabsLabel: 'Menu sections',
+  chefsPick: "Chef's pick",
+  vegLabel: 'Vegetarian',
+  nonVegLabel: 'Non-vegetarian',
+  noVeg: 'No vegetarian dishes in this section.',
+  menuFoot: 'Prices are illustrative and exclude taxes.',
+  spiceLevel: (n: number) => `Spice level ${n} of 3`,
+  enquire: 'Enquire about an event',
+  moreGuests: 'More than 10 guests? Ask about private dining',
+  tastingCta: 'Reserve the tasting menu',
+  perPerson: 'per person · illustrative',
+  formSubmit: 'Request this table',
+  formNote: 'Requests are confirmed by our team. Nothing is booked until we reply.',
+  formInvalid: 'Please check the highlighted fields.',
+  formFailed: 'We could not send your request. Please message us on WhatsApp instead.',
+  guestsMinus: 'Fewer guests',
+  guestsPlus: 'More guests',
+  formSent: 'Thank you. We have your request.',
+  waTitle: 'Almost there.',
+  formWhatsApp:'Opening WhatsApp with your request. If nothing opens, tap the link below.',
+  openWhatsApp: 'Open WhatsApp',
+  dateLabel: 'Date',
+  serviceLabel: 'Service',
+  timeLabel: 'Time',
+  guestsLabel: 'Guests',
+  occasionLabel: 'Occasion',
+  nameLabel: 'Name',
+  phoneLabel: 'Mobile number',
+  dietaryLabel: 'Dietary notes (optional)',
+  tastingLabel: 'Add the tasting menu',
+  addressLabel: 'Address',
+  callLabel: 'Call',
+  emailLabel: 'Email',
+  hoursLabel: 'Hours',
+  directions: 'Get directions',
+  instagramLabel: 'Instagram',
+  whatsappLabel: 'WhatsApp',
+  exploreLabel: 'Explore',
+  contactLabel: 'Contact',
+  madeBy: 'Website by',
+  galleryPrev: 'Previous photo',
+  galleryNext: 'Next photo',
+  galleryClose: 'Close',
+  reviewPrev: 'Previous review',
+  reviewNext: 'Next review',
+} as const;
+
 export const statement =
   'We honour the recipes, rituals and regional ingredients that make Indian food extraordinary, then give them room to surprise you. Every plate is a meeting of memory and imagination.';
 
@@ -119,6 +184,7 @@ export const privateDining = {
   body: 'A private room for up to 24 guests (illustrative), with set menus planned with you for birthdays, anniversaries and business dinners.',
   points: ['Private room for 10–24 guests', 'Set menus from ₹2,400 per person (illustrative)', 'Decor and cake on request'],
   image: 'private-dining.jpg',
+  enquiryText: 'Hello Maison Spice, I would like to enquire about a private dining event. Preferred date, number of guests and occasion: ',
 };
 
 export const gallery = ['gallery-chef.jpg', 'wide-plates.jpg', 'gallery-spices.jpg'];
